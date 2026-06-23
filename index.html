@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎀 For Rori 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#FF87B2;--pink2:#FFB3CC;--pink3:#FFDDE8;
+  --rose:#E8285A;--cream:#FFF5F8;--yellow:#FFDE59;
+  --red:#FF3B5C;--white:#fff;--text:#5C1A35;--muted:#C2627E;
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif;background:#0a0005;color:white}
+
+/* ── STARS ── */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+
+/* ── SCREENS ── */
+.screen{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:2rem 1.5rem 120px;text-align:center}
+.screen.active{display:flex}
+.screen.fade-in{animation:fadeIn .7s ease forwards}
+.screen.fade-out{animation:fadeOut .5s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+/* ── BOTTOM BUTTON BAR ── */
+#btn-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  padding:1.2rem 1rem 1.6rem;
+  background:linear-gradient(to top,rgba(10,0,5,1) 60%,rgba(10,0,5,0));
+  min-height:90px;
+}
+.action-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:1rem 2.4rem;border-radius:50px;
+  border:2px solid rgba(255,182,209,.35);
+  background:rgba(255,255,255,.07);backdrop-filter:blur(10px);
+  color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.05rem;
+  cursor:pointer;transition:all .25s;
+  box-shadow:0 4px 20px rgba(255,135,178,.15);
+}
+.action-btn:hover{border-color:var(--pink);background:rgba(255,135,178,.15);transform:translateY(-3px);box-shadow:0 10px 28px rgba(255,135,178,.3)}
+.action-btn:active{transform:scale(.96)}
+.action-btn.glow{border-color:var(--pink);background:rgba(255,135,178,.12);animation:glowPulse 2s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{box-shadow:0 4px 20px rgba(255,135,178,.2)}50%{box-shadow:0 4px 30px rgba(255,135,178,.55)}}
+.action-btn:disabled{opacity:.45;pointer-events:none}
+
+/* ── PROGRESS DOTS ── */
+#progress-bar{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:51}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,182,209,.25);transition:background .3s,transform .3s}
+.dot.active{background:var(--pink);transform:scale(1.3)}
+
+/* ═══════════════════════════
+   LOGIN
+═══════════════════════════ */
+#s-login{background:radial-gradient(ellipse at 50% 30%,#2a001a,#0a0005);justify-content:center}
+.login-kitty{animation:kittyBob 2.5s ease-in-out infinite;margin-bottom:1rem}
+@keyframes kittyBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.login-title{font-family:'Pacifico',cursive;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--pink);text-shadow:0 0 30px rgba(255,135,178,.5);margin-bottom:.3rem}
+.login-sub{font-size:.85rem;color:rgba(255,182,209,.5);margin-bottom:1.8rem;letter-spacing:1px}
+.login-box{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);border:1.5px solid rgba(255,182,209,.2);border-radius:24px;padding:2rem 1.8rem;width:100%;max-width:340px}
+.field{margin-bottom:1.1rem;text-align:left}
+.field label{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pink2);display:block;margin-bottom:.4rem}
+.field input{width:100%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,182,209,.25);border-radius:50px;padding:.7rem 1.2rem;color:white;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:border-color .3s}
+.field input:focus{border-color:var(--pink)}
+.field input::placeholder{color:rgba(255,182,209,.3)}
+.login-btn{width:100%;padding:.85rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--pink),var(--rose));color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px rgba(232,40,90,.35);margin-top:.3rem}
+.login-btn:hover{transform:translateY(-2px)}
+.login-error{color:#ff6b8a;font-size:.82rem;margin-top:.7rem;font-weight:700;opacity:0;transition:opacity .3s;min-height:1.1rem}
+.login-error.show{opacity:1}
+
+/* ═══════════════════════════
+   DARK ROOM
+═══════════════════════════ */
+#s-dark{background:#000;justify-content:center;padding-bottom:120px}
+
+/* LIGHTS STRIP - full width across top */
+#lights-strip{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  display:flex;align-items:flex-start;justify-content:space-around;
+  padding:0 8px;
+  pointer-events:none;
+}
+.bulb-wrap{display:flex;flex-direction:column;align-items:center}
+.wire{width:2px;height:28px;background:rgba(255,255,255,.18)}
+.bulb{
+  width:22px;height:30px;border-radius:50% 50% 40% 40%;
+  position:relative;filter:brightness(.2);
+  transition:filter .5s,transform .3s;
+}
+.bulb::after{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:7px;height:7px;background:#555;border-radius:2px}
+.bulb.lit{filter:brightness(1) drop-shadow(0 0 10px currentColor);transform:scale(1.15)}
+.b-pink{background:var(--pink);color:var(--pink)}
+.b-yellow{background:var(--yellow);color:var(--yellow)}
+.b-red{background:var(--red);color:var(--red)}
+.b-blue{background:#88ccff;color:#88ccff}
+.b-purple{background:#c77dff;color:#c77dff}
+.b-green{background:#caffbf;color:#caffbf}
+
+/* string connecting bulbs */
+#lights-string{position:fixed;top:22px;left:0;right:0;height:2px;background:rgba(255,255,255,.1);z-index:19}
+
+#room-light{position:fixed;inset:0;z-index:5;pointer-events:none;transition:background 1.5s ease}
+#room-light.on{background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(255,200,150,.07),transparent)}
+
+.dark-headline{font-family:'Pacifico',cursive;font-size:clamp(1.3rem,4vw,2.2rem);color:rgba(255,255,255,.15);letter-spacing:2px;margin-top:60px}
+
+/* ═══════════════════════════
+   DECORATE LAYER
+═══════════════════════════ */
+#decor-layer{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+
+/* HAPPY BIRTHDAY banner */
+#hb-banner{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%) scale(0);
+  z-index:25;white-space:nowrap;
+  font-family:'Pacifico',cursive;font-size:clamp(1.6rem,5vw,3rem);
+  background:linear-gradient(135deg,var(--pink),var(--yellow),var(--rose),var(--pink2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-shadow:none;filter:drop-shadow(0 2px 12px rgba(255,135,178,.5));
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1);
+}
+#hb-banner.show{transform:translateX(-50%) scale(1)}
+
+/* balloons */
+.bln{position:absolute;animation:blnFloat ease-in-out infinite}
+@keyframes blnFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(6deg)}}
+
+/* floaties */
+#floaties{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.floatie{position:absolute;bottom:-40px;animation:floatUp linear forwards;opacity:0}
+@keyframes floatUp{0%{opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+/* ═══════════════════════════
+   MUSIC UPLOAD
+═══════════════════════════ */
+#music-upload-wrap{
+  background:rgba(255,255,255,.06);backdrop-filter:blur(10px);
+  border:1.5px solid rgba(255,182,209,.2);border-radius:20px;
+  padding:1.4rem 1.6rem;max-width:320px;width:100%;
+  margin-top:1.5rem;display:none;animation:fadeIn .5s ease;
+}
+#music-upload-wrap.show{display:block}
+#music-upload-wrap p{font-size:.85rem;color:var(--pink2);margin-bottom:.8rem;font-weight:600}
+#music-file{display:none}
+.upload-label{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:.65rem 1.6rem;border-radius:50px;
+  border:1.5px solid rgba(255,182,209,.4);
+  background:rgba(255,135,178,.1);color:white;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem;
+  cursor:pointer;transition:all .2s;margin-bottom:.5rem;
+}
+.upload-label:hover{background:rgba(255,135,178,.2);border-color:var(--pink)}
+#music-status{font-size:.8rem;color:var(--pink2);min-height:1.1rem;font-weight:600}
+.play-music-btn{
+  margin-top:.6rem;padding:.6rem 1.6rem;border-radius:50px;border:none;
+  background:linear-gradient(135deg,var(--pink),var(--rose));
+  color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;
+  cursor:pointer;display:none;transition:transform .15s;
+}
+.play-music-btn:hover{transform:translateY(-2px)}
+.play-music-btn.show{display:inline-flex;align-items:center;gap:6px}
+
+/* ═══════════════════════════
+   CAKE
+═══════════════════════════ */
+#s-cake{background:radial-gradient(ellipse at 50% 60%,#1a0010,#0a0005);justify-content:flex-start;padding-top:80px}
+.cake-title{font-family:'Pacifico',cursive;font-size:clamp(1.3rem,3.5vw,2rem);color:var(--pink);text-shadow:0 0 30px rgba(255,135,178,.5);margin-bottom:.8rem}
+.cake-bounce{animation:cakeDance 1.8s ease-in-out infinite}
+@keyframes cakeDance{0%,100%{transform:translateY(0) rotate(-1.5deg)}25%{transform:translateY(-8px) rotate(1.5deg)}75%{transform:translateY(-4px) rotate(-1deg)}}
+.sparkle{position:absolute;animation:sparkleA 1.5s ease-in-out infinite}
+@keyframes sparkleA{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+.drip{animation:dripW 2s ease-in-out infinite alternate}
+@keyframes dripW{from{transform:scaleY(1)}to{transform:scaleY(1.04)}}
+.flame-m{animation:flickM .25s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes flickM{from{transform:scaleX(1) scaleY(1) rotate(-6deg)}to{transform:scaleX(.75) scaleY(1.25) rotate(6deg)}}
+.flame-i{animation:flickI .3s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes flickI{from{transform:scaleX(1) scaleY(1) rotate(5deg)}to{transform:scaleX(.8) scaleY(1.3) rotate(-5deg)}}
+#blow-result{font-family:'Pacifico',cursive;font-size:1.2rem;color:var(--yellow);opacity:0;margin-top:.5rem;transition:opacity .5s;min-height:1.8rem}
+
+/* ═══════════════════════════
+   MESSAGE
+═══════════════════════════ */
+#s-message{background:radial-gradient(ellipse at 50% 50%,#1a0028,#050010);justify-content:center}
+.msg-icon{font-size:2.8rem;margin-bottom:.8rem;animation:iconPop .6s ease}
+@keyframes iconPop{from{transform:scale(0)}to{transform:scale(1)}}
+.msg-phrase{font-size:clamp(1.1rem,3.5vw,1.8rem);font-weight:700;color:white;line-height:1.65;max-width:600px;padding:0 .5rem;animation:phraseIn .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes phraseIn{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.phrase-dots{display:flex;gap:6px;justify-content:center;margin-top:1.2rem}
+.phrase-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,182,209,.25)}
+.phrase-dot.lit{background:var(--pink)}
+
+/* ═══════════════════════════
+   DATE
+═══════════════════════════ */
+#s-date{background:radial-gradient(ellipse at 50% 50%,#0a001a,#000005);justify-content:center}
+.date-title{font-family:'Pacifico',cursive;font-size:clamp(1.7rem,5vw,3rem);color:var(--pink);text-shadow:0 0 40px rgba(255,135,178,.6);margin-bottom:.6rem;animation:popIn .8s ease}
+@keyframes popIn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.date-sub{font-size:.95rem;color:rgba(255,182,209,.65);font-weight:600;margin-bottom:2rem}
+#date-btn-area{position:relative;height:120px;display:flex;align-items:center;justify-content:center;gap:1.5rem}
+.date-yes{padding:1rem 2.8rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--pink),var(--rose));color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 24px rgba(232,40,90,.4);animation:yesWiggle 2s ease-in-out infinite}
+@keyframes yesWiggle{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.date-no{padding:.9rem 2.2rem;border-radius:50px;border:2px solid rgba(255,182,209,.3);background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;position:absolute;transition:none}
+
+/* ═══════════════════════════
+   YES
+═══════════════════════════ */
+#s-yes{background:radial-gradient(ellipse at 50% 50%,#1a0028,#0a0005);justify-content:center}
+.yes-title{font-family:'Pacifico',cursive;font-size:clamp(2rem,6vw,3.8rem);color:var(--yellow);text-shadow:0 0 40px var(--yellow);animation:popIn .7s ease;margin:.6rem 0}
+.yes-kitty{animation:yesDance .6s ease-in-out infinite alternate}
+@keyframes yesDance{from{transform:rotate(-10deg) scale(1)}to{transform:rotate(10deg) scale(1.08)}}
+
+/* ── HEARTS ── */
+#heart-rain{position:fixed;inset:0;z-index:8;pointer-events:none}
+.heart-drop{position:absolute;top:-40px;animation:heartFall linear forwards}
+@keyframes heartFall{from{transform:translateY(0);opacity:1}to{transform:translateY(110vh);opacity:0}}
+
+/* ── CONFETTI ── */
+.conf{position:fixed;pointer-events:none;z-index:9999;border-radius:2px;animation:confFall linear forwards}
+@keyframes confFall{from{transform:translateY(-10px) rotate(0deg);opacity:1}to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+
+@media(max-width:480px){
+  .screen{padding:1.2rem 1rem 110px}
+  #s-cake{padding-top:65px}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="floaties"></div>
+<div id="decor-layer"></div>
+<div id="room-light"></div>
+<div id="heart-rain"></div>
+
+<!-- Lights strip (full width) -->
+<div id="lights-string"></div>
+<div id="lights-strip"></div>
+
+<!-- Happy Birthday Banner -->
+<div id="hb-banner">🎀 Happy Birthday Rori 🎀</div>
+
+<!-- Bottom action bar -->
+<div id="btn-bar"></div>
+<!-- Progress dots -->
+<div id="progress-bar"></div>
+
+<!-- ═══ SCREEN: LOGIN ═══ -->
+<div class="screen active fade-in" id="s-login">
+  <div class="login-kitty">
+    <svg width="110" height="110" viewBox="0 0 180 180" fill="none">
+      <ellipse cx="90" cy="95" rx="68" ry="64" fill="#fff" stroke="#FFB3CC" stroke-width="3"/>
+      <polygon points="30,50 50,15 70,50" fill="#fff" stroke="#FFB3CC" stroke-width="3"/>
+      <polygon points="110,50 130,15 150,50" fill="#fff" stroke="#FFB3CC" stroke-width="3"/>
+      <polygon points="37,47 52,22 67,47" fill="#FFD6E7"/>
+      <polygon points="113,47 128,22 143,47" fill="#FFD6E7"/>
+      <g transform="translate(18,14)">
+        <ellipse cx="0" cy="0" rx="13" ry="8" fill="#FF3B5C" transform="rotate(-20)"/>
+        <ellipse cx="18" cy="0" rx="13" ry="8" fill="#FF3B5C" transform="rotate(20) translate(-2,0)"/>
+        <ellipse cx="9" cy="0" rx="5" ry="5" fill="#FF3B5C"/>
+        <ellipse cx="9" cy="0" rx="3.5" ry="3.5" fill="#FF6B8A"/>
+      </g>
+      <line x1="68" y1="90" x2="78" y2="100" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="78" y1="90" x2="68" y2="100" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="102" y1="90" x2="112" y2="100" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="112" y1="90" x2="102" y2="100" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="90" cy="108" rx="4.5" ry="3.5" fill="#FF87B2"/>
+      <line x1="30" y1="102" x2="72" y2="108" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="30" y1="112" x2="72" y2="112" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="30" y1="122" x2="72" y2="116" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="108" y1="108" x2="150" y2="102" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="108" y1="112" x2="150" y2="112" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="108" y1="116" x2="150" y2="122" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="58" cy="118" rx="14" ry="9" fill="#FFB3CC" opacity=".55"/>
+      <ellipse cx="122" cy="118" rx="14" ry="9" fill="#FFB3CC" opacity=".55"/>
+    </svg>
+  </div>
+  <div class="login-title">🔐 Secret Page</div>
+  <div class="login-sub">✨ only one person can open this ✨</div>
+  <div class="login-box">
+    <div class="field">
+      <label>your name</label>
+      <input type="text" id="login-user" placeholder="who are you?" autocomplete="off" autocorrect="off" autocapitalize="off"/>
+    </div>
+    <div class="field">
+      <label>secret password</label>
+      <input type="password" id="login-pass" placeholder="shhh..hhh.."/>
+    </div>
+    <button class="login-btn" onclick="tryLogin()">Enter 🎀</button>
+    <div class="login-error" id="login-error">wrong! wara 9tlk wait , NOT YET 🙈</div>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: DARK ROOM ═══ -->
+<div class="screen" id="s-dark">
+  <div class="dark-headline" id="dark-headline">it's a little dark in here...</div>
+
+  <!-- Music upload panel (shown after lights on) -->
+  <div id="music-upload-wrap">
+    <p>🎵 Add your song for the vibe</p>
+    <label class="upload-label" for="music-file">📂 Choose a song</label>
+    <input type="file" id="music-file" accept="audio/*" onchange="musicFileChosen(this)"/>
+    <div id="music-status"></div>
+    <button class="play-music-btn" id="play-music-btn" onclick="toggleMusic()">▶️ Play music</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: CAKE ═══ -->
+<div class="screen" id="s-cake">
+  <div class="sparkle" style="top:8%;left:8%;animation-delay:0s">✨</div>
+  <div class="sparkle" style="top:12%;right:10%;animation-delay:.4s">⭐</div>
+  <div class="sparkle" style="top:55%;left:5%;animation-delay:.8s">✨</div>
+  <div class="sparkle" style="top:60%;right:7%;animation-delay:.2s">🌟</div>
+  <div class="sparkle" style="top:30%;left:3%;animation-delay:1s">💫</div>
+  <div class="sparkle" style="top:35%;right:4%;animation-delay:.6s">✨</div>
+
+  <div class="cake-title">Happy Birthday Rori 🎀</div>
+
+  <div style="position:relative;display:inline-block" class="cake-bounce">
+    <svg width="250" height="275" viewBox="0 0 260 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.13)"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.1)"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.08)"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- shadow -->
+      <ellipse cx="130" cy="284" rx="90" ry="9" fill="rgba(255,135,178,.18)"/>
+      <!-- BOTTOM TIER -->
+      <rect x="16" y="204" width="228" height="76" rx="16" fill="#FF87B2"/>
+      <rect x="16" y="204" width="228" height="76" rx="16" fill="url(#g1)"/>
+      <rect x="16" y="204" width="228" height="22" rx="16" fill="#FFB3CC"/>
+      <path class="drip" d="M16 218 Q27 236 38 218 Q49 236 60 218 Q71 236 82 218 Q93 236 104 218 Q115 236 126 218 Q137 236 148 218 Q159 236 170 218 Q181 236 192 218 Q203 236 214 218 Q225 236 236 218 Q240 232 244 218" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="55" cy="248" r="7" fill="#FFDE59"/><circle cx="55" cy="248" r="4" fill="#FF9A3C"/>
+      <circle cx="90" cy="258" r="6" fill="#c77dff"/><circle cx="90" cy="258" r="3.5" fill="#9b5de5"/>
+      <circle cx="124" cy="248" r="7" fill="#88ccff"/><circle cx="124" cy="248" r="4" fill="#0288d1"/>
+      <circle cx="158" cy="258" r="6" fill="#FFDE59"/><circle cx="158" cy="258" r="3.5" fill="#FF9A3C"/>
+      <circle cx="192" cy="248" r="7" fill="#caffbf"/><circle cx="192" cy="248" r="4" fill="#52b788"/>
+      <text x="72" y="274" font-size="13" text-anchor="middle">💗</text>
+      <text x="130" y="278" font-size="14" text-anchor="middle">💗</text>
+      <text x="188" y="274" font-size="13" text-anchor="middle">💗</text>
+      <!-- MIDDLE TIER -->
+      <rect x="42" y="144" width="176" height="66" rx="14" fill="#FFB3CC"/>
+      <rect x="42" y="144" width="176" height="66" rx="14" fill="url(#g2)"/>
+      <rect x="42" y="144" width="176" height="20" rx="14" fill="#FFDDE8"/>
+      <path class="drip" d="M42 158 Q52 174 62 158 Q72 174 82 158 Q92 174 102 158 Q112 174 122 158 Q132 174 142 158 Q152 174 162 158 Q172 174 182 158 Q192 174 202 158 Q210 172 218 158" stroke="white" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <text x="78" y="188" font-size="14" text-anchor="middle">⭐</text>
+      <text x="130" y="193" font-size="13" text-anchor="middle">🌸</text>
+      <text x="182" y="188" font-size="14" text-anchor="middle">⭐</text>
+      <ellipse cx="130" cy="180" rx="9" ry="5.5" fill="#FF3B5C"/>
+      <ellipse cx="143" cy="180" rx="9" ry="5.5" fill="#FF3B5C"/>
+      <ellipse cx="136.5" cy="180" rx="4.5" ry="4.5" fill="#FF3B5C"/>
+      <ellipse cx="136.5" cy="180" rx="3" ry="3" fill="#FF6B8A"/>
+      <!-- TOP TIER -->
+      <rect x="74" y="88" width="112" height="62" rx="14" fill="#FFDDE8"/>
+      <rect x="74" y="88" width="112" height="62" rx="14" fill="url(#g3)"/>
+      <rect x="74" y="88" width="112" height="18" rx="14" fill="rgba(255,255,255,.72)"/>
+      <path class="drip" d="M74 100 Q81 114 88 100 Q95 114 102 100 Q109 114 116 100 Q123 114 130 100 Q137 114 144 100 Q151 114 158 100 Q165 114 172 100 Q178 113 186 100" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <text x="130" y="136" font-size="22" text-anchor="middle">🎀</text>
+      <!-- CANDLES -->
+      <rect x="94" y="60" width="12" height="32" rx="5" fill="#FF3B5C"/>
+      <rect x="94" y="60" width="12" height="10" rx="5" fill="#ff8fab"/>
+      <rect x="116" y="54" width="14" height="38" rx="5" fill="#FFDE59"/>
+      <rect x="116" y="54" width="14" height="10" rx="5" fill="#fff3b0"/>
+      <rect x="140" y="58" width="12" height="34" rx="5" fill="#c77dff"/>
+      <rect x="140" y="58" width="12" height="10" rx="5" fill="#e0aaff"/>
+      <rect x="162" y="66" width="10" height="26" rx="4" fill="#FF87B2"/>
+      <rect x="162" y="66" width="10" height="8" rx="4" fill="#ffc8dd"/>
+      <rect x="76" y="66" width="10" height="26" rx="4" fill="#88ccff"/>
+      <rect x="76" y="66" width="10" height="8" rx="4" fill="#caf0f8"/>
+      <!-- FLAMES -->
+      <ellipse class="flame-m" id="f1a" cx="100" cy="55" rx="6" ry="10" fill="#FFDE59" filter="url(#glow)"/>
+      <ellipse class="flame-i" id="f1b" cx="100" cy="57" rx="3" ry="6" fill="#FF9A3C"/>
+      <ellipse class="flame-m" id="f2a" cx="123" cy="49" rx="7" ry="11" fill="#FFDE59" filter="url(#glow)"/>
+      <ellipse class="flame-i" id="f2b" cx="123" cy="51" rx="3.5" ry="7" fill="#FF9A3C"/>
+      <ellipse class="flame-m" id="f3a" cx="146" cy="53" rx="6" ry="10" fill="#FFDE59" filter="url(#glow)"/>
+      <ellipse class="flame-i" id="f3b" cx="146" cy="55" rx="3" ry="6" fill="#FF9A3C"/>
+      <ellipse class="flame-m" id="f4a" cx="167" cy="61" rx="5.5" ry="9" fill="#FFDE59" filter="url(#glow)"/>
+      <ellipse class="flame-i" id="f4b" cx="167" cy="63" rx="2.8" ry="5.5" fill="#FF9A3C"/>
+      <ellipse class="flame-m" id="f5a" cx="81" cy="61" rx="5.5" ry="9" fill="#FFDE59" filter="url(#glow)"/>
+      <ellipse class="flame-i" id="f5b" cx="81" cy="63" rx="2.8" ry="5.5" fill="#FF9A3C"/>
+      <!-- glow halos -->
+      <ellipse cx="100" cy="56" rx="11" ry="11" fill="rgba(255,220,50,.12)"/>
+      <ellipse cx="123" cy="50" rx="13" ry="13" fill="rgba(255,220,50,.12)"/>
+      <ellipse cx="146" cy="54" rx="11" ry="11" fill="rgba(255,220,50,.12)"/>
+    </svg>
+  </div>
+  <div id="blow-result"></div>
+</div>
+
+<!-- ═══ SCREEN: MESSAGE ═══ -->
+<div class="screen" id="s-message">
+  <div class="msg-icon" id="msg-icon">💌</div>
+  <div class="msg-phrase" id="msg-phrase"></div>
+  <div class="phrase-dots" id="phrase-dots"></div>
+</div>
+
+<!-- ═══ SCREEN: DATE ═══ -->
+<div class="screen" id="s-date">
+  <div style="font-size:3rem;animation:popIn .6s ease">🌹</div>
+  <div class="date-title">Will you go on a date with me?</div>
+  <div class="date-sub">choose wisely 👀</div>
+  <div id="date-btn-area">
+    <button class="date-yes" onclick="yesClick()">💖 Yes!!</button>
+    <button class="date-no" id="btn-no" onmouseenter="runAway()" ontouchstart="runAway(event)">No</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN: YES ═══ -->
+<div class="screen" id="s-yes">
+  <div class="yes-kitty">
+    <svg width="130" height="130" viewBox="0 0 180 180" fill="none">
+      <ellipse cx="90" cy="95" rx="68" ry="64" fill="#fff" stroke="#FFB3CC" stroke-width="3"/>
+      <polygon points="30,50 50,15 70,50" fill="#fff" stroke="#FFB3CC" stroke-width="3"/>
+      <polygon points="110,50 130,15 150,50" fill="#fff" stroke="#FFB3CC" stroke-width="3"/>
+      <polygon points="37,47 52,22 67,47" fill="#FFD6E7"/>
+      <polygon points="113,47 128,22 143,47" fill="#FFD6E7"/>
+      <g transform="translate(18,14)">
+        <ellipse cx="0" cy="0" rx="13" ry="8" fill="#FF3B5C" transform="rotate(-20)"/>
+        <ellipse cx="18" cy="0" rx="13" ry="8" fill="#FF3B5C" transform="rotate(20) translate(-2,0)"/>
+        <ellipse cx="9" cy="0" rx="5" ry="5" fill="#FF3B5C"/>
+        <ellipse cx="9" cy="0" rx="3.5" ry="3.5" fill="#FF6B8A"/>
+      </g>
+      <path d="M62 92 Q73 82 84 92" stroke="#333" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M96 92 Q107 82 118 92" stroke="#333" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="90" cy="108" rx="4.5" ry="3.5" fill="#FF87B2"/>
+      <path d="M74 120 Q90 135 106 120" stroke="#FF87B2" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <line x1="30" y1="102" x2="72" y2="108" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="30" y1="112" x2="72" y2="112" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="108" y1="108" x2="150" y2="102" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="108" y1="112" x2="150" y2="112" stroke="#C2627E" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="58" cy="118" rx="14" ry="9" fill="#FFB3CC" opacity=".55"/>
+      <ellipse cx="122" cy="118" rx="14" ry="9" fill="#FFB3CC" opacity=".55"/>
+    </svg>
+  </div>
+  <div class="yes-title">Yaaay!! ik it 🎉</div>
+  <div style="font-size:1rem;color:var(--pink2);font-weight:700;margin-top:.5rem">I knew you'd say yes 🥰💕</div>
+  <div style="font-size:.9rem;color:rgba(255,182,209,.6);font-weight:600;margin-top:.3rem">see you soon, rori angel 🌹</div>
+</div>
+
+<audio id="audio-player" loop></audio>
+
+<script>
+// ── STARS ──
+const stEl=document.getElementById('stars');
+for(let i=0;i<100;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2.2+.4;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s`;
+  stEl.appendChild(s);
+}
+
+// ── FLOATIES ──
+const fEl=document.getElementById('floaties');
+const fems=['🌸','🎀','💗','✨','🦋','💕','⭐'];
+function spawnF(){
+  const el=document.createElement('div');el.className='floatie';
+  el.textContent=fems[Math.floor(Math.random()*fems.length)];
+  const d=9+Math.random()*7;
+  el.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*10}px;animation-duration:${d}s`;
+  fEl.appendChild(el);setTimeout(()=>el.remove(),(d+.5)*1000);
+}
+setInterval(spawnF,1400);
+
+// ── BUILD LIGHTS STRIP ──
+const strip=document.getElementById('lights-strip');
+const bulbColors=['b-pink','b-yellow','b-red','b-blue','b-purple','b-green','b-pink','b-yellow','b-red','b-blue','b-purple','b-green','b-pink','b-yellow','b-red','b-blue','b-purple','b-green'];
+const bulbCount=Math.floor(window.innerWidth/52)+2;
+for(let i=0;i<bulbCount;i++){
+  const wrap=document.createElement('div');wrap.className='bulb-wrap';
+  const wire=document.createElement('div');wire.className='wire';
+  const b=document.createElement('div');b.className=`bulb ${bulbColors[i%bulbColors.length]}`;
+  wrap.appendChild(wire);wrap.appendChild(b);
+  strip.appendChild(wrap);
+}
+
+// ── FLOW STEPS ──
+// steps: login → dark(lights→music→decorate→cake) → cake(blow) → message → date → yes
+const STEPS=[
+  {id:'s-login',  btn:null},
+  {id:'s-dark',   btn:{icon:'💡',label:'Turn the lights on', fn:'lightsOn'}},
+  {id:'s-dark',   btn:{icon:'🎵',label:'Add some music',     fn:'showMusicPanel'}},
+  {id:'s-dark',   btn:{icon:'🎈',label:'Decorate!',          fn:'decorate'}},
+  {id:'s-dark',   btn:{icon:'🎂',label:'Bring the cake!',    fn:'showCake'}},
+  {id:'s-cake',   btn:{icon:'🌬️',label:'Blow the candles!',  fn:'blowCandles'}},
+  {id:'s-message',btn:null},
+  {id:'s-date',   btn:null},
+  {id:'s-yes',    btn:null},
+];
+
+let curStep=0;
+let currentScreenId='s-login';
+
+const btnBar=document.getElementById('btn-bar');
+const progressBar=document.getElementById('progress-bar');
+
+function setStep(step){
+  curStep=step;
+  const cfg=STEPS[step];
+  // switch screen if needed
+  if(cfg.id!==currentScreenId){
+    const old=document.getElementById(currentScreenId);
+    old.classList.add('fade-out');
+    setTimeout(()=>{old.style.display='none';old.classList.remove('fade-out')},500);
+    const nw=document.getElementById(cfg.id);
+    nw.style.display='flex';
+    nw.classList.add('fade-in');
+    setTimeout(()=>nw.classList.remove('fade-in'),800);
+    currentScreenId=cfg.id;
+  }
+  // update button bar
+  btnBar.innerHTML='';
+  if(cfg.btn){
+    const b=document.createElement('button');
+    b.className='action-btn glow';
+    b.innerHTML=cfg.btn.icon+' '+cfg.btn.label;
+    b.onclick=window[cfg.btn.fn];
+    btnBar.appendChild(b);
+  }
+  // update dots (steps 1-5 = dark room stage)
+  updateDots();
+}
+
+function updateDots(){
+  // show dots only during dark room phase (steps 1-4)
+  progressBar.innerHTML='';
+  if(curStep>=1&&curStep<=4){
+    for(let i=1;i<=4;i++){
+      const d=document.createElement('div');
+      d.className='dot'+(i<=curStep?' lit':'');
+      progressBar.appendChild(d);
+    }
+  }
+}
+
+function nextStep(){setStep(curStep+1)}
+
+// ── LOGIN ──
+document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()});
+document.getElementById('login-user').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('login-pass').focus()});
+
+function tryLogin(){
+  const u=document.getElementById('login-user').value.trim().toLowerCase();
+  const p=document.getElementById('login-pass').value.trim();
+  if(u==='rorii'&&p==='aie7shade'){
+    document.getElementById('s-login').classList.add('fade-out');
+    setTimeout(()=>{
+      document.getElementById('s-login').style.display='none';
+      document.getElementById('s-dark').style.display='flex';
+      document.getElementById('s-dark').classList.add('fade-in');
+      setTimeout(()=>document.getElementById('s-dark').classList.remove('fade-in'),800);
+      currentScreenId='s-dark';
+      setStep(1);
+    },500);
+  } else {
+    const err=document.getElementById('login-error');
+    err.classList.add('show');
+    ['login-user','login-pass'].forEach(id=>{
+      document.getElementById(id).style.borderColor='#ff6b8a';
+      setTimeout(()=>document.getElementById(id).style.borderColor='',2500);
+    });
+    setTimeout(()=>err.classList.remove('show'),2500);
+  }
+}
+
+// ── LIGHTS ON ──
+function lightsOn(){
+  document.getElementById('room-light').classList.add('on');
+  const bulbs=document.querySelectorAll('#lights-strip .bulb');
+  bulbs.forEach((b,i)=>setTimeout(()=>b.classList.add('lit'),i*80+200));
+  document.getElementById('dark-headline').textContent='there she is! 🌟';
+  document.getElementById('dark-headline').style.color='rgba(255,255,255,.65)';
+  setTimeout(nextStep,800);
+}
+
+// ── MUSIC PANEL ──
+let audioReady=false,audioPlaying=false;
+const audioPlayer=document.getElementById('audio-player');
+
+function showMusicPanel(){
+  document.getElementById('music-upload-wrap').classList.add('show');
+  btnBar.innerHTML=''; // hide button while panel is open
+}
+
+function musicFileChosen(input){
+  if(!input.files[0])return;
+  const url=URL.createObjectURL(input.files[0]);
+  audioPlayer.src=url;
+  document.getElementById('music-status').textContent='✅ '+input.files[0].name;
+  document.getElementById('play-music-btn').classList.add('show');
+  audioReady=true;
+}
+
+function toggleMusic(){
+  const btn=document.getElementById('play-music-btn');
+  if(!audioPlaying){
+    audioPlayer.play();
+    btn.textContent='⏸️ Pause music';
+    audioPlaying=true;
+    // reveal next step
+    setTimeout(()=>{
+      document.getElementById('music-upload-wrap').style.opacity='.5';
+      nextStep();
+    },800);
+  } else {
+    audioPlayer.pause();
+    btn.textContent='▶️ Play music';
+    audioPlaying=false;
+  }
+}
+
+// ── DECORATE ──
+function decorate(){
+  spawnBalloons();
+  startDecorFloaties();
+  document.getElementById('hb-banner').classList.add('show');
+  setTimeout(nextStep,700);
+}
+
+function spawnBalloons(){
+  const layer=document.getElementById('decor-layer');
+  const bData=[
+    {fill:'#FF87B2',x:5,dur:3.2,delay:0,sz:55},
+    {fill:'#FFDE59',x:16,dur:3.8,delay:.4,sz:62},
+    {fill:'#FF3B5C',x:28,dur:3.5,delay:.8,sz:58},
+    {fill:'#c77dff',x:40,dur:4,delay:.2,sz:52},
+    {fill:'#88ccff',x:52,dur:3.3,delay:.6,sz:56},
+    {fill:'#caffbf',x:64,dur:3.7,delay:1,sz:50},
+    {fill:'#FF87B2',x:76,dur:3.2,delay:.3,sz:60},
+    {fill:'#FFDE59',x:88,dur:4.1,delay:.7,sz:54},
+  ];
+  bData.forEach(b=>{
+    const div=document.createElement('div');div.className='bln';
+    const bottom=5+Math.random()*15;
+    div.style.cssText=`left:${b.x}%;bottom:${bottom}%;animation-duration:${b.dur}s;animation-delay:${b.delay}s`;
+    div.innerHTML=`<svg width="${b.sz}" height="${b.sz*1.32}" viewBox="0 0 55 73"><ellipse cx="27" cy="29" rx="24" ry="27" fill="${b.fill}"/><ellipse cx="18" cy="18" rx="6" ry="4" fill="rgba(255,255,255,.38)" transform="rotate(-20,18,18)"/><path d="M27 56 Q29 61 27 65 Q25 69 27 73" stroke="#bbb" stroke-width="1.5" fill="none"/></svg>`;
+    layer.appendChild(div);
+  });
+}
+
+function startDecorFloaties(){
+  const extras=['🎊','🎉','🎈','⭐','💗','✨','🌸','🎀','🦋','💕'];
+  let c=0;
+  const iv=setInterval(()=>{
+    const el=document.createElement('div');el.className='floatie';
+    el.textContent=extras[Math.floor(Math.random()*extras.length)];
+    const d=7+Math.random()*5;
+    el.style.cssText=`left:${Math.random()*100}vw;font-size:${16+Math.random()*14}px;animation-duration:${d}s`;
+    fEl.appendChild(el);setTimeout(()=>el.remove(),(d+.5)*1000);
+    if(++c>80)clearInterval(iv);
+  },150);
+}
+
+// ── SHOW CAKE ──
+function showCake(){nextStep()}
+
+// ── BLOW CANDLES ──
+let blown=false;
+function blowCandles(){
+  if(blown)return;blown=true;
+  ['f1a','f1b','f2a','f2b','f3a','f3b','f4a','f4b','f5a','f5b'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el)setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity='0';el.style.animation='none'},i*70);
+  });
+  const res=document.getElementById('blow-result');
+  res.style.opacity='1';
+  res.style.fontFamily="'Pacifico',cursive";
+  res.style.fontSize='1.1rem';
+  res.style.color='#FFDE59';
+  res.textContent='🌟 Wish granted, Rori! 🌟';
+  btnBar.innerHTML='';
+  launchConfetti(90);
+  setTimeout(()=>{
+    setStep(6); // message screen
+    startMessages();
+  },3000);
+}
+
+// ── MESSAGES ──
+const phrases=[
+  {icon:'🌙',text:'Hey Rori... I made this whole thing just for you.'},
+  {icon:'💭',text:"I know I'm not always the best with words..."},
+  {icon:'💗',text:'But I want you to know — you genuinely make my days better.'},
+  {icon:'🌸',text:'The way you laugh. The way you talk. The way you exist.'},
+  {icon:'✨',text:"You're the kind of person that makes everything feel warmer."},
+  {icon:'🎀',text:"And I'm honestly so lucky to have you in my life."},
+  {icon:'💌',text:'So... happy birthday, Rori angel.'},
+  {icon:'🌹',text:'May this year be as beautiful as you are. 💕'},
+];
+let pIdx=0;
+
+function startMessages(){
+  // build dots
+  const dotsEl=document.getElementById('phrase-dots');
+  dotsEl.innerHTML='';
+  phrases.forEach(()=>{const d=document.createElement('div');d.className='phrase-dot';dotsEl.appendChild(d)});
+  showPhrase();
+}
+
+function showPhrase(){
+  if(pIdx>=phrases.length){
+    setTimeout(()=>setStep(7),800);
+    return;
+  }
+  const {icon,text}=phrases[pIdx];
+  const iconEl=document.getElementById('msg-icon');
+  const phraseEl=document.getElementById('msg-phrase');
+  iconEl.textContent=icon;
+  iconEl.style.animation='none';void iconEl.offsetWidth;iconEl.style.animation='iconPop .6s ease';
+  phraseEl.textContent=text;
+  phraseEl.style.animation='none';void phraseEl.offsetWidth;phraseEl.style.animation='phraseIn .8s ease';
+  // update dots
+  document.querySelectorAll('.phrase-dot').forEach((d,i)=>d.classList.toggle('lit',i===pIdx));
+  pIdx++;
+  setTimeout(showPhrase,6000);
+}
+
+// ── DATE ──
+function yesClick(){
+  setStep(8);
+  launchConfetti(150);
+  startHearts();
+}
+
+let noRunning=false;
+function runAway(e){
+  if(e)e.preventDefault();
+  if(noRunning)return;noRunning=true;
+  const btn=document.getElementById('btn-no');
+  const area=document.getElementById('date-btn-area');
+  const ar=area.getBoundingClientRect();
+  const margin=80;
+  const rx=(Math.random()<.5?-1:1)*(margin+Math.random()*160);
+  const ry=(Math.random()<.5?-1:1)*(margin+Math.random()*80);
+  btn.style.transition='all .28s cubic-bezier(.34,1.56,.64,1)';
+  const cx=parseFloat(btn.style.left||'0');
+  const cy=parseFloat(btn.style.top||'0');
+  btn.style.position='absolute';
+  btn.style.left=(cx+rx)+'px';
+  btn.style.top=(cy+ry)+'px';
+  setTimeout(()=>noRunning=false,320);
+}
+
+// ── CONFETTI ──
+const cc=['#FF87B2','#FFDE59','#FF3B5C','#FFB3CC','#a0c4ff','#caffbf','#c77dff','#FFDDE8'];
+function launchConfetti(n){
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');el.className='conf';
+      el.style.cssText=`left:${10+Math.random()*80}vw;top:-10px;width:${8+Math.random()*10}px;height:${8+Math.random()*10}px;background:${cc[Math.floor(Math.random()*cc.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.8+Math.random()*2}s;animation-delay:${Math.random()*.3}s`;
+      document.body.appendChild(el);setTimeout(()=>el.remove(),4200);
+    },i*22);
+  }
+}
+
+// ── HEARTS ──
+const hrEl=document.getElementById('heart-rain');
+function startHearts(){
+  const h=['💖','💗','💕','❤️','💝','🌸','🎀','🌹'];
+  let c=0;
+  const iv=setInterval(()=>{
+    const el=document.createElement('div');el.className='heart-drop';
+    el.textContent=h[Math.floor(Math.random()*h.length)];
+    const d=2.5+Math.random()*2;
+    el.style.cssText=`left:${Math.random()*100}vw;animation-duration:${d}s;font-size:${1+Math.random()*.8}rem`;
+    hrEl.appendChild(el);setTimeout(()=>el.remove(),(d+.5)*1000);
+    if(++c>300)clearInterval(iv);
+  },100);
+}
+</script>
+</body>
+</html>
